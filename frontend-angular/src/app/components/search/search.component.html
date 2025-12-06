@@ -1,0 +1,82 @@
+<div class="search-container">
+  <h2>🔍 Buscar Contenido</h2>
+  
+  <div class="search-form">
+    <div class="form-group">
+      <label for="searchText">Texto a buscar:</label>
+      <input 
+        id="searchText"
+        type="text" 
+        [(ngModel)]="searchText" 
+        placeholder="Ej: Angular, Node.js..."
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="category">Categoría:</label>
+      <select id="category" [(ngModel)]="category" class="form-control">
+        <option value="">Todas las categorías</option>
+        <option value="books">Libros</option>
+        <option value="tutorials">Tutoriales</option>
+        <option value="courses">Cursos</option>
+        <option value="guides">Guías</option>
+        <option value="videos">Videos</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="author">Autor:</label>
+      <input 
+        id="author"
+        type="text" 
+        [(ngModel)]="author" 
+        placeholder="Nombre del autor"
+        class="form-control"
+      />
+    </div>
+
+    <div class="button-group">
+      <button (click)="search()" class="btn btn-primary">
+        🔍 Buscar
+      </button>
+      <button (click)="clearSearch()" class="btn btn-secondary">
+        ✨ Limpiar
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="showResults" class="results-container">
+    <h3>Resultados ({{ results.length }})</h3>
+    
+    <div *ngIf="results.length === 0" class="no-results">
+      No se encontraron resultados. Intenta con otros criterios.
+    </div>
+
+    <div *ngFor="let item of results" class="item-card">
+      <div class="item-header">
+        <h4>{{ item.title }}</h4>
+        <span class="category-badge">{{ item.category }}</span>
+      </div>
+      
+      <p class="item-author">👤 Autor: {{ item.author }}</p>
+      
+      <div class="item-actions">
+        <button 
+          (click)="toggleFavorite(item)" 
+          [class.favorite]="item.isFavorite"
+          class="btn btn-sm"
+        >
+          {{ item.isFavorite ? '❤️ Quitar de favoritos' : '🤍 Añadir a favoritos' }}
+        </button>
+        
+        <button 
+          (click)="markAsRead(item)" 
+          class="btn btn-sm btn-read"
+        >
+          📖 Leer ahora
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
